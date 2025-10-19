@@ -1,0 +1,34 @@
+{
+  "testCases": [
+    {
+      "id": "test_001",
+      "description": "Simple code generation",
+      "input": "Write a function to reverse a string in Python",
+      "expectedOutput": "Here's a function to reverse a string:\n\n```python\ndef reverse_string(s: str) -> str:\n    return s[::-1]\n```\n\nUsage: `reverse_string('hello')` returns `'olleh'`"
+    },
+    {
+      "id": "test_002",
+      "description": "Debug assistance",
+      "input": "Why does this code fail?\n\n```python\ndef divide(a, b):\n    return a / b\n\nresult = divide(10, 0)\n```",
+      "expectedOutput": "The code fails because you're dividing by zero, which raises a `ZeroDivisionError`. Fix it by adding a check:\n\n```python\ndef divide(a, b):\n    if b == 0:\n        return None  # or raise ValueError\n    return a / b\n```"
+    },
+    {
+      "id": "test_003",
+      "description": "Code review",
+      "input": "Review this code for best practices:\n\n```python\ndef get_user(id):\n    users = [{'id': 1, 'name': 'Alice'}, {'id': 2, 'name': 'Bob'}]\n    for u in users:\n        if u['id'] == id:\n            return u\n```",
+      "expectedOutput": "Issues:\n1. Use `user_id` instead of `id` (shadows built-in)\n2. Linear search is inefficient - use a dictionary\n3. No type hints\n4. Hardcoded data\n\nImproved:\n```python\ndef get_user(user_id: int) -> dict | None:\n    users = {1: {'name': 'Alice'}, 2: {'name': 'Bob'}}\n    return users.get(user_id)\n```"
+    },
+    {
+      "id": "test_004",
+      "description": "Explain complex concept",
+      "input": "Explain async/await in JavaScript simply",
+      "expectedOutput": "Async/await makes asynchronous code look synchronous:\n\n- `async` function returns a Promise\n- `await` pauses execution until Promise resolves\n\nExample:\n```javascript\nasync function fetchData() {\n    const response = await fetch('/api');\n    const data = await response.json();\n    return data;\n}\n```\n\nInstead of callback hell, you write linear code that's easier to read."
+    },
+    {
+      "id": "test_005",
+      "description": "Algorithm suggestion",
+      "input": "What's the best way to find duplicates in a large array?",
+      "expectedOutput": "Use a Set for O(n) time complexity:\n\n```javascript\nfunction findDuplicates(arr) {\n    const seen = new Set();\n    const duplicates = new Set();\n    \n    for (const item of arr) {\n        if (seen.has(item)) {\n            duplicates.add(item);\n        }\n        seen.add(item);\n    }\n    \n    return Array.from(duplicates);\n}\n```\n\nThis is much faster than nested loops (O(n²))."
+    }
+  ]
+}
